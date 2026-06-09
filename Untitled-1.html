@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find the Secret Code</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Fredoka:wght@300..700&family=Quicksand:wght@500;700&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #ffe5ec;
+            font-family: 'Quicksand', sans-serif;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        h2 {
+            color: #7c3a47;
+            text-align: center;
+            max-width: 80%;
+        }
+
+        /* Base Overlay Styling */
+        .success-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: #fff0f3;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.5s ease;
+            z-index: 20;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .success-overlay.active {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .success-overlay h1 {
+            font-family: 'Fredoka', sans-serif;
+            color: #ff4d6d;
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+
+        /* Main Menu / Standard Buttons */
+        .quiz-btn {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 22px; 
+            font-weight: bold;
+            background-color: #ff4d6d; 
+            border-radius: 50px; 
+            color: white;
+            border: none;
+            padding: 12px 40px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 77, 109, 0.3);
+            transition: transform 0.2s, background-color 0.2s;
+            margin-top: 20px;
+        }
+
+        .quiz-btn:hover {
+            transform: scale(1.05);
+            background-color: #ff758f;
+        }
+
+        /* Container box for questions and custom inputs */
+        .custom-card {
+            background-color: #ffffff;
+            border: 3px dashed #ffb3c6;
+            border-radius: 25px;
+            padding: 30px;
+            width: 90%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(255, 179, 198, 0.2);
+        }
+
+        .question-text {
+            color: #5c3d42;
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        /* The Custom Typing Box */
+        .custom-typing-box {
+            width: 100%;
+            padding: 15px 20px;
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border: 3px solid #ffccd5;
+            border-radius: 15px;
+            background-color: #fffafb;
+            color: #7c3a47;
+            outline: none;
+            box-sizing: border-box;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+
+        .custom-typing-box:focus {
+            border-color: #ff4d6d;
+            box-shadow: 0 0 10px rgba(255, 77, 109, 0.2);
+        }
+
+        input[type="date"].custom-typing-box {
+            cursor: pointer;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator {
+            background-color: #ffccd5;
+            padding: 5px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>Answer the following questions to unlock the secret code</h2>
+    <button onclick="startQuiz()" class="quiz-btn" style="background-color: pink; color: #c9184a;">Start</button>
+
+    <div class="success-overlay" id="panelQuestion1">
+        <h1>Question 1</h1>
+        <div class="custom-card">
+            <p class="question-text">For how long have we known each other?</p>
+            
+            <input type="text" id="answer1" class="custom-typing-box" placeholder="type ur ans here" autocomplete="off">
+            
+            <button onclick="checkAnswer1()" class="quiz-btn">Submit</button>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="panelQuestion2">
+        <h1>Question 2</h1>
+        <div class="custom-card">
+            <p class="question-text">When did we confess?</p>
+            
+            <input type="date" id="answer2" class="custom-typing-box" placeholder="type ur ans here">
+            
+            <button onclick="checkAnswer2()" class="quiz-btn">Submit</button>
+        </div>
+    </div>
+
+    <div class="success-overlay" id="panelQuestion3">
+        <h1>question 3</h1>
+         <div class="custom-card">
+            <p class="question-text">whats my fav thing abt u</p>
+            <input type="text" id="answer3" class="custom-typing-box" placeholder="type ur ans here" autocomplete="off">
+            <button onclick="checkAnswer3()" class="quiz-btn">Submit</button>
+         </div>
+    </div>
+
+    <div class="success-overlay" id="panelQuestion4">
+        <h1>question 4</h1>
+         <div class="custom-card">
+            <p class="question-text">do u forgive me</p>
+            <input type="text" id="answer4" class="custom-typing-box" placeholder="type ur ans here" autocomplete="off">
+            <button onclick="checkAnswer4()" class="quiz-btn">Submit</button>
+         </div>
+    </div>
+
+    <div class="success-overlay" id="panelQuestion5">
+        <h1>question 5</h1>
+         <div class="custom-card">
+            <p class="question-text">do you love me and u want us to live with maya and zayn</p>
+            <input type="text" id="answer5" class="custom-typing-box" placeholder="type ur ans here" autocomplete="off">
+            <button onclick="checkAnswer5()" class="quiz-btn">Submit</button>
+         </div>
+    </div>
+
+    <div class="success-overlay" id="panelSecretCode">
+        <h1>u unlocked the code</h1>
+        <h2>send it to me to reveal ur surprise</h2>
+        <div class="custom-card" style="border-style: solid; border-color: #ff4d6d;">
+            <p class="question-text" style="color: #ff4d6d; font-size: 1.6rem;">the code is</p>
+            <h2 style="font-family: 'Fredoka', sans-serif; letter-spacing: 4px; background: #ffe5ec; padding: 10px; border-radius: 10px;">i love running from apples</h2>
+        </div>
+    </div>
+
+
+    <script>
+        // Open the first question overlay
+        function startQuiz() {
+            document.getElementById('panelQuestion1').classList.add('active');
+        }
+
+        // Validate Question 1 and shift overlays
+        function checkAnswer1() {
+            const textInput = document.getElementById('answer1').value.trim().toLowerCase();
+            
+            if (textInput === "more than 1 year" || textInput === "1 year" || textInput === "more than 1 yr" || textInput === "1 yr") {
+                document.getElementById('panelQuestion1').classList.remove('active');
+                document.getElementById('panelQuestion2').classList.add('active');
+            } else {
+                alert("no 8alat");
+            }
+        }
+
+        // Validate Question 2 and reveal the secret code panel
+        function checkAnswer2() {
+            const dateInput = document.getElementById('answer2').value;
+            
+            if (dateInput === "2026-03-18") {
+                document.getElementById('panelQuestion2').classList.remove('active');
+                document.getElementById('panelQuestion3').classList.add('active'); 
+            } else {
+                alert("woww u forgot");
+            }
+        }
+
+        // Validate Question 3 and reveal the final secret code panel
+        function checkAnswer3() {
+            const textInput = document.getElementById('answer3').value.trim().toLowerCase();
+            
+            // FIXED: Fixed the syntax error bracket mismatch here
+            if (textInput === "everything" || textInput === "everyth") {       
+                document.getElementById('panelQuestion3').classList.remove('active');
+                document.getElementById('panelQuestion4').classList.add('active');
+            } else {
+                alert("wrong");
+            }
+        }
+
+        function checkAnswer4() {
+            // FIXED: Updated target element element to answer4
+            const textInput = document.getElementById('answer4').value.trim().toLowerCase();
+            
+            if (textInput === "yes") {
+                document.getElementById('panelQuestion4').classList.remove('active');
+                // CHANGED: Redirects to question 5 instead of the code screen
+                document.getElementById('panelQuestion5').classList.add('active');
+            } else {
+                alert("plsplssssss im sorryyy pls say yes");
+            }
+        }
+
+        // ADDED: Validate Question 5 and unlock secret code panel
+        function checkAnswer5() {
+            const textInput = document.getElementById('answer5').value.trim().toLowerCase();
+            
+            if (textInput === "yes") {
+                document.getElementById('panelQuestion5').classList.remove('active');
+                document.getElementById('panelSecretCode').classList.add('active');
+            } else {
+                alert("plssssssssss forgive meee i wanna marry youuu");
+            }
+        }
+    </script>
+</body>
+</html>
